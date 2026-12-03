@@ -1,9 +1,14 @@
 grafana:
   adminPassword: demo
-alertmanager:
-  enabled: true
+  service:
+    type: LoadBalancer
+
 prometheus:
+  service:
+    type: LoadBalancer
   prometheusSpec:
     retention: 1d
-    resources:
-      requests: { memory: 400Mi }
+
+alertmanager:
+  service:
+    type: LoadBalancer # port 9093
