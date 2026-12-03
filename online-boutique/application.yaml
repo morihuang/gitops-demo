@@ -6,11 +6,9 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/GoogleCloudPlatform/microservices-demo
-    targetRevision: v0.10.5
-    path: release
-    directory:
-      include: kubernetes-manifests.yaml # skip the Istio manifests in the same folder
+    repoURL: https://github.com/morihuang/gitops-demo
+    targetRevision: main
+    path: online-boutique/manifests
   destination:
     server: https://kubernetes.default.svc
     namespace: online-boutique
