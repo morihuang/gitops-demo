@@ -1,0 +1,9 @@
+grafana:
+  adminPassword: demo
+alertmanager:
+  enabled: true
+prometheus:
+  prometheusSpec:
+    retention: 1d
+    resources:
+      requests: { memory: 400Mi }

@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: online-boutique
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/GoogleCloudPlatform/microservices-demo
+    targetRevision: v0.10.5
+    path: release
+    directory:
+      include: kubernetes-manifests.yaml # skip the Istio manifests in the same folder
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: online-boutique
+  syncPolicy:
+    syncOptions: [CreateNamespace=true]
